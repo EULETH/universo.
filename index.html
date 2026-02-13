@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestro Universo</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial,Helvetica,sans-serif;
+color:white;
+}
+.espacio{
+position:relative;
+width:100vw;
+height:100vh;
+background-image:
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(white 1px,transparent 1px);
+background-size:100px 100px,150px 150px,200px 200px;
+background-position:0 0,50px 50px,25px 75px;
+}
+
+/* SOL */
+.sol{
+position:absolute;
+top:50%;
+left:50%;
+width:140px;
+height:140px;
+border-radius:50%;
+transform:translate(-50%,-50%);
+background:radial-gradient(circle,yellow,orange,red);
+box-shadow:0 0 80px yellow;
+z-index:5;
+cursor:pointer;
+}
+
+/* ORBITAS */
+.orbita{
+position:absolute;
+top:50%;
+left:50%;
+border-radius:50%;
+animation:rotar linear infinite;
+pointer-events:none; /* CLAVE */
+}
+@keyframes rotar{
+from{transform:translate(-50%,-50%) rotate(0deg);}
+to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* PLANETAS */
+.planeta{
+position:absolute;
+top:50%;
+left:100%;
+width:60px;
+height:60px;
+border-radius:50%;
+transform:translate(-50%,-50%);
+cursor:pointer;
+box-shadow:0 0 20px white;
+z-index:10;           /* CLAVE */
+pointer-events:auto;  /* CLAVE */
+transition:all 1s;
+}
+
+/* Colores reales */
+.mercurio{background:gray;}
+.venus{background:#c9a063;}
+.tierra{background:linear-gradient(blue,green);}
+.marte{background:#b22222;}
+.jupiter{background:#d2b48c;}
+.saturno{background:#deb887;}
+.urano{background:#7fffd4;}
+.neptuno{background:#4169e1;}
+
+/* ZOOM */
+.zoom{
+position:fixed !important;
+top:50% !important;
+left:50% !important;
+width:700px !important;
+height:700px !important;
+transform:translate(-50%,-50%) !important;
+z-index:2 !important;
+box-shadow:0 0 150px white !important;
+}
+
+/* PANEL */
+#panel{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+display:none;
+flex-direction:column;
+align-items:center;
+text-align:center;
+z-index:20;
+}
+#panel img{
+width:260px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 0 30px white;
+}
+#panel p{
+font-size:22px;
+max-width:700px;
+}
+button{
+margin-top:20px;
+padding:10px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="espacio" id="espacio">
+<div class="sol" onclick="abrir(this,'fotos/sol.jpg','El Sol mantiene unido al sistema solar con su luz… así como tú iluminas y mantienes unido mi mundo.')"></div>
+</div>
+
+<div id="panel">
+<img id="foto">
+<p id="texto"></p>
+<button onclick="cerrar()">Volver al espacio</button>
+</div>
+
+<script>
+const datos=[
+{clase:'mercurio',foto:'fotos/mercurio.jpg',msg:'Mercurio está tan cerca del Sol que soporta el calor… como yo, que soportaría todo con tal de estar cerca de ti.'},
+{clase:'venus',foto:'fotos/venus.jpg',msg:'Venus es el planeta más brillante del cielo… pero no brilla tanto como tu sonrisa.'},
+{clase:'tierra',foto:'fotos/tierra.jpg',msg:'La Tierra es mi hogar… pero mi lugar favorito siempre será donde estés tú.'},
+{clase:'marte',foto:'fotos/marte.jpg',msg:'Dicen que Marte es el planeta rojo… pero rojo se queda al lado del color que pintas en mis mejillas.'},
+{clase:'jupiter',foto:'fotos/jupiter.jpg',msg:'Júpiter es el más grande del sistema solar… pero el espacio más grande lo ocupas tú en mi corazón.'},
+{clase:'saturno',foto:'fotos/saturno.jpg',msg:'Saturno es famoso por sus anillos… yo te elegiría a ti una y mil vueltas.'},
+{clase:'urano',foto:'fotos/urano.jpg',msg:'Urano gira de una forma diferente… como tú, que llegaste a cambiar todo mi mundo.'},
+{clase:'neptuno',foto:'fotos/neptuno.jpg',msg:'Neptuno es el más lejano y misterioso… pero aún así, no tan profundo como lo que siento por ti.'}
+];
+
+const espacio=document.getElementById('espacio');
+let activo=null;
+
+datos.forEach((p,i)=>{
+let orb=document.createElement('div');
+orb.className='orbita';
+let size=260+i*80;
+orb.style.width=size+'px';
+orb.style.height=size+'px';
+orb.style.animationDuration=25+i*8+'s';
+
+let pl=document.createElement('div');
+pl.className='planeta '+p.clase;
+pl.onclick=()=>abrir(pl,p.foto,p.msg);
+
+orb.appendChild(pl);
+espacio.appendChild(orb);
+});
+
+function abrir(elem,img,msg){
+if(activo)return;
+activo=elem;
+elem.classList.add('zoom');
+document.getElementById('foto').src=img;
+document.getElementById('texto').innerText=msg;
+document.getElementById('panel').style.display='flex';
+}
+
+function cerrar(){
+activo.classList.remove('zoom');
+document.getElementById('panel').style.display='none';
+activo=null;
+}
+</script>
+
+</body>
+</html>
+
